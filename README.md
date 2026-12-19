@@ -2,7 +2,7 @@
 
 `vnrlabs/identity-api` is a Laravel 13 package for PHP 8.5. Composer installs Identity, Foundation and the neutral platform contracts. Laravel discovers the service provider. The host supplies its account provider and authentication configuration.
 
-Run `composer validate --strict --no-check-lock`, `composer test`, and `IDENTITY_API_TEST_CORE_ONLY=1 composer test` from the package directory. The fixtures install the adapter and standalone Identity in separate clean hosts.
+Run `composer validate --strict --no-check-lock`, `composer --working-dir=tests/ci test`, and `IDENTITY_API_TEST_CORE_ONLY=1 composer --working-dir=tests/ci test` from the package directory. The fixtures install the adapter and standalone Identity in separate clean hosts.
 
 The versioned contract uses `/api/v1/identity` by default. It defines POST login/logout, GET me, and POST/GET/DELETE token collection operations plus DELETE a specific owned token. A host can select the prefix before routes are registered. The API uses shared Foundation Problem Details and request/correlation IDs independently of the Accept header.
 
@@ -87,3 +87,7 @@ Register any public denial code with Foundation's `ProblemMappingRegistry::regis
 Hosts without a role catalogue can continue defining the same policy callbacks using their own rules. Login remains the independent `identity-api.login` policy. Keep that key and every `identity-api.tokens.*` key out of persisted RBAC records so a grant resolver cannot short-circuit a host callback.
 
 For an existing deployment, inventory reserved records and their role/direct assignments in each active guard before enabling the role-based resolver. Review each existing assignment against the intended host policy. Migrate approved token-management assignments to the corresponding singular `identity-api.token.*` keys, then remove the reserved assignments and records through the host's deployment migration. The login key has no assignable counterpart. Clear the grant resolver's permission cache and verify both a permitted operation and a granted operation blocked by its host condition.
+
+## Standalone CI
+
+Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
