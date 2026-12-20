@@ -2,7 +2,7 @@
 
 `vnrlabs/identity-api` is a Laravel 13 package for PHP 8.5. Composer installs Identity, Foundation and the neutral platform contracts. Laravel discovers the service provider. The host supplies its account provider and authentication configuration.
 
-Run `composer validate --strict --no-check-lock`, `composer --working-dir=tests/ci test`, and `IDENTITY_API_TEST_CORE_ONLY=1 composer --working-dir=tests/ci test` from the package directory. The fixtures install the adapter and standalone Identity in separate clean hosts.
+Run `composer validate --strict --no-check-lock`, `composer test:release`, and `IDENTITY_API_TEST_CORE_ONLY=1 composer test:release` from the package directory. The fixtures install the adapter and standalone Identity in separate clean hosts.
 
 The versioned contract uses `/api/v1/identity` by default. It defines POST login/logout, GET me, and POST/GET/DELETE token collection operations plus DELETE a specific owned token. A host can select the prefix before routes are registered. The API uses shared Foundation Problem Details and request/correlation IDs independently of the Accept header.
 
@@ -90,4 +90,4 @@ For an existing deployment, inventory reserved records and their role/direct ass
 
 ## Standalone CI
 
-Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
+Run `composer test:release` with PHP 8.5 and Composer. The fixtures use published dependencies from default Packagist and cover both the Identity API checkout and a separate Identity-only host. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
