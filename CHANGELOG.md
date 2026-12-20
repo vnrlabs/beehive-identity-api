@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
 - Added independent package discovery and a clean Laravel installation check.
 - Added seven versioned, bearer-only API routes backed by native Sanctum and Identity.

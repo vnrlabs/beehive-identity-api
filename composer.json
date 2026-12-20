@@ -22,7 +22,11 @@
         }
     },
     "scripts": {
-        "test": "sh tests/install-host.sh"
+        "test": "sh tests/install-host.sh",
+        "test:release": [
+            "@test",
+            "IDENTITY_API_TEST_CORE_ONLY=1 sh tests/install-host.sh"
+        ]
     },
     "extra": {
         "laravel": {
